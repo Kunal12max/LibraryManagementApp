@@ -1,0 +1,7 @@
+const path =require('path')
+const express =require('express')
+const hostRouter=express.Router()
+const hostController =require('../controller/hostController')
+hostRouter.post('/post',hostController.addBook)
+hostRouter.delete('/:id',hostController.deleteBook)
+hostRouter.get('/get',hostController.show)

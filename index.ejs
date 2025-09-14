@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management</title>
+    <link rel ="stylesheet" href ="public/index.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class ="Heading">Library Management System</h1>
+    <h2>All Books </h2>
+    <div class="table">
+        <table>
+            <tbody>
+                <% books.forEach(book => { %>
+                    <tr>
+                        <td><%= book.name %></td>
+                        <td><%= book.author %></td>
+                        <td><%= book.page %></td>
+                        <td><%= book.availability %></td>
+                        <td><%= book.issuedTo ? 'Yes' : 'No' %></td>
+                        <td><button class="return-btn" data-id="<%= book._id %>">Return</button></td>
+                        <td><button class="delete-btn" data-id="<%= book._id %>">Delete</button></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <form action ="../" method="POST">
+        <input type ="text" placeholder="Enter the Book name" name ="bookName" required>
+        <input type ="text" placeholder="Enter the author name" name ="author" required>
+        <input type ="number" placeholder="ENtet the number of pages in book " name ="page" required>
+        <input type ="boolean" placeholder="Book availability" name ="availability"required>
+        <input type ="text" placeholder="Issue in the book" name ="issue" required>
+        </form>
+      </div>
+</body>
+<script src ="./assets/index.js"></script>
+</html>
